@@ -73,7 +73,11 @@ services:
       FOS_TRUSTED_PROXIES: 172.30.80.2/32
       FOS_WEB_DIR: /app/web
       OPTIMAL_ENGINE_URL: http://oe:4200
-    networks: [edge, app, data]
+    networks:
+      edge:
+        ipv4_address: 172.30.80.3
+      app: {}
+      data: {}
     depends_on:
       postgres:
         condition: service_healthy
