@@ -1,6 +1,6 @@
 # FounderOS private development workspace
 
-[Create a Codespace from the setup branch](https://codespaces.new/bhaveshsoni890201/FounderOS?ref=setup%2Fprivate-codespaces). Choose the FounderOS configuration. Use the smallest machine with enough available storage for the Docker builds. Usage counts towards your GitHub Codespaces quota. Reopen the same workspace from https://github.com/codespaces instead of creating duplicates.
+[Create a Codespace from main](https://codespaces.new/bhaveshsoni890201/FounderOS?ref=main). Choose the FounderOS configuration. Use the smallest machine with enough available storage for the Docker builds. Usage counts towards your GitHub Codespaces quota. For an existing installation, [reopen your Codespace](https://github.com/codespaces) to keep using its local data.
 
 The start command builds the actual hosted Go API, React web app and OptimalEngine, and starts PostgreSQL with pgvector, Redis and Caddy. GitHub handles HTTPS. Keep port 8787 private. Open it from Ports after setup reports Ready. Register your own account first. Do not share the URL before registration. Subsequent registrations require an invitation.
 

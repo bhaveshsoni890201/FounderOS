@@ -1,6 +1,13 @@
 # FounderOS 2.0
 
-This repo is FounderOS 2.0: a desktop app (Electron) where a business owner runs the company with agents, computers and one shared brain. It's a local fork of BusinessOS (fork base `upstream/main` `7b55da3`), with 12 modules on the BusinessOS Go backend, the bundled OptimalEngine, the Content Lab service (`services/content-lab/`) and MIOSA compute, drawn with the FounderOS Glass library. It has no hosted remote, and nothing here is pushed.
+[Open the live demo](https://founderos-bhavesh.vercel.app) · [Private Codespaces setup](deploy/codespaces/README.md) · [Desktop setup](docs/founderos/SETUP.md)
+
+FounderOS brings work, agents, computers and shared knowledge into one workspace. This fork of BusinessOS includes a React web app, an Electron desktop app, a Go backend and OptimalEngine.
+
+- **Public demo** — Explore Home, Agents, Brain, Funnel and Usage with sample data. Changes to simulated records reset on refresh. Use test data only. [Demo build guide](deploy/browser-demo/README.md)
+- **Private workspace** — [Reopen your Codespace](https://github.com/codespaces) or [create one from main](https://codespaces.new/bhaveshsoni890201/FounderOS?ref=main). Keep port 8787 private. Once setup reports Ready, open the forwarded URL and sign in or create the first owner account. AI providers require separate configuration.
+
+## Project documentation
 
 - [`docs/founderos/SETUP.md`](docs/founderos/SETUP.md): prerequisites, first run, every env var, fakes and live spend, services, tests and gates, the desktop app, the component library, upstream merges, troubleshooting.
 - [`SPEC.md`](SPEC.md): the build spec (v1.2, 2026-11-22), with module specs in `spec/modules/`.
