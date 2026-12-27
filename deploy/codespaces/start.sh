@@ -56,5 +56,7 @@ for i in {1..60}; do docker info >/dev/null 2>&1 && break; sleep 2; done
 docker info >/dev/null
 export COMPOSE_PARALLEL_LIMIT=1
 "${stack[@]}" up -d --build --wait --wait-timeout 900
+# A config-only change does not recreate the running proxy.
+"${stack[@]}" exec -T proxy caddy reload --config - --adapter caddyfile < deploy/codespaces/Caddyfile
 bash deploy/codespaces/verify.sh
 echo "Ready: https://$domain"

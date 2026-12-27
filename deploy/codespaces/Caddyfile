@@ -1,9 +1,16 @@
 :80 {
-  encode gzip
-  reverse_proxy api:8080 {
-    header_up Host {$FOS_DOMAIN}
-    header_up X-Forwarded-Proto https
-    header_up X-Forwarded-Host {$FOS_DOMAIN}
-    flush_interval -1
-  }
+	encode gzip
+	# Codespaces rewrites the browser Origin on the private port.
+	# Restore it only for same-origin requests from this exact forwarder.
+	@tunnel {
+		header Origin https://localhost:8787
+		header Sec-Fetch-Site same-origin
+	}
+	request_header @tunnel Origin https://{$FOS_DOMAIN}
+	reverse_proxy api:8080 {
+		header_up Host {$FOS_DOMAIN}
+		header_up X-Forwarded-Proto https
+		header_up X-Forwarded-Host {$FOS_DOMAIN}
+		flush_interval -1
+	}
 }
