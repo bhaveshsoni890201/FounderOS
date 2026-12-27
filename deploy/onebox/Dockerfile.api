@@ -19,6 +19,10 @@ FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d
 WORKDIR /src/web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
+COPY contracts/conformance/package*.json /src/contracts/conformance/
+RUN npm ci --prefix /src/contracts/conformance --no-audit --no-fund
+COPY contracts/conformance/src/ /src/contracts/conformance/src/
+COPY contracts/canvas/kinds.json /src/contracts/canvas/kinds.json
 COPY web/ ./
 # No VITE_FOS_API_URL: the page the Go server sends carries
 # <meta name="fos-api" content="same-origin">, so its API is its own origin.
@@ -33,13 +37,14 @@ RUN go mod download
 COPY desktop/backend-go/ ./
 # fos_hosted: no host shell, no host files, no BusinessOS desktop routes, no
 # local operator mode and no Canopy (W01-SEC-07a/07d, W13-34).
-RUN go build -tags fos_hosted -ldflags="-s -w" -o /out/server ./cmd/server
+RUN GOMEMLIMIT=1800MiB go build -p 1 -tags fos_hosted -ldflags="-s -w" -o /out/server ./cmd/server
 
 # ---- 3. Runtime ---------------------------------------------------------------
 FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
 RUN apk add --no-cache ca-certificates tzdata \
  && addgroup -g 10001 -S founderos \
  && adduser -u 10001 -S -G founderos -h /app -s /sbin/nologin founderos
+RUN mkdir -p /media/fos && chown 10001:10001 /media/fos
 WORKDIR /app
 COPY --from=server --chown=root:root /out/server /app/server
 COPY --from=web --chown=root:root /src/web/dist /app/web
