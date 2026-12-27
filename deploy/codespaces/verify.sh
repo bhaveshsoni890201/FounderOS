@@ -7,8 +7,12 @@ trap 'rm -rf "$tmp"' EXIT
 fetch() {
   echo "Checking $1"
   local code
+  local -a headers=()
+  if [[ $1 == /assets/* ]]; then
+    headers=(-H "Origin: https://localhost:8787" -H "Sec-Fetch-Site: same-origin")
+  fi
   code=$(curl --noproxy '*' --silent --show-error --compressed --max-time 30 \
-    --output "$tmp/$2" --write-out '%{http_code}' "$origin$1")
+    "${headers[@]}" --output "$tmp/$2" --write-out '%{http_code}' "$origin$1")
   [[ $code == 200 ]] || { echo "Unexpected HTTP $code" >&2; exit 1; }
 }
 fetch /health health
