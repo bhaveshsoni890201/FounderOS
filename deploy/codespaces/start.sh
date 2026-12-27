@@ -56,5 +56,5 @@ for i in {1..60}; do docker info >/dev/null 2>&1 && break; sleep 2; done
 docker info >/dev/null
 export COMPOSE_PARALLEL_LIMIT=1
 "${stack[@]}" up -d --build --wait --wait-timeout 900
-curl -fsS --max-time 20 -o /dev/null http://127.0.0.1:8787/health
+bash deploy/codespaces/verify.sh
 echo "Ready: https://$domain"

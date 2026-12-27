@@ -5,6 +5,9 @@ services:
     volumes: !override
       - ../codespaces/Caddyfile:/etc/caddy/Caddyfile:ro
   api:
+    depends_on:
+      redis:
+        condition: service_healthy
     volumes:
       - media:/media/fos
 volumes:
