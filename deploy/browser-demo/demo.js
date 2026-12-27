@@ -24,7 +24,7 @@ window.fetch=async(input,init)=>{
  const bytes=new Uint8Array(await r.arrayBuffer()),body=new TextDecoder().decode(bytes)
  const req={url:()=>url,method:()=>r.method,headers:()=>Object.fromEntries(r.headers),postData:()=>body||null,postDataJSON:()=>JSON.parse(body),postDataBuffer:()=>bytes}
  let result
- const fulfill=({status=200,body,json,headers,contentType})=>{
+ const fulfill=async ({status=200,body,json,headers,contentType})=>{
   const h=new Headers(headers)
   if(json!==undefined){body=JSON.stringify(json);contentType='application/json'}
   if(contentType)h.set('content-type',contentType)
@@ -35,7 +35,7 @@ window.fetch=async(input,init)=>{
   const parts=pattern.split('*')
   if(!url.startsWith(parts[0])||(parts.length===1&&url!==pattern))continue
   if(pattern.includes('approvals/*/*')&&!/approvals\/[^/]+\/[^/]+/.test(url))continue
-  await handle({request:()=>req,fulfill,fallback:()=>{},abort:()=>fulfill({status:503})})
+  await handle({request:()=>req,fulfill,fallback:async()=>{},abort:async()=>fulfill({status:503})})
   if(result)return result
  }
  return Response.json({error:'Unavailable in demo'},{status:501})

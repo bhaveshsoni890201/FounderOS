@@ -8,5 +8,7 @@ node ../check.mjs
 sed -i 's|<head>|<head><script src="/demo.js"></script>|' index.html
 sed -i 's/void registerServiceWorker();/\/\/ Demo skips registration/' src/main.tsx
 VITE_FOS_API_URL=https://demo.invalid npx vite build
+mkdir -p dist/tests/fixtures/studio
+find tests/fixtures/studio -maxdepth 1 -name '*.png' -exec cp {} dist/tests/fixtures/studio/ \;
 cp ../LICENSE ../NOTICE ../THIRD_PARTY_NOTICES.md dist/
 mv dist ../dist
