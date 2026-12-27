@@ -1,0 +1,14 @@
+services:
+  proxy:
+    ports: !override
+      - "127.0.0.1:8787:80"
+    volumes: !override
+      - ../codespaces/Caddyfile:/etc/caddy/Caddyfile:ro
+  api:
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - media:/media/fos
+volumes:
+  media: {}

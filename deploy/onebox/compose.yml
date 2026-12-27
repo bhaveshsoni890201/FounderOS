@@ -73,7 +73,11 @@ services:
       FOS_TRUSTED_PROXIES: 172.30.80.2/32
       FOS_WEB_DIR: /app/web
       OPTIMAL_ENGINE_URL: http://oe:4200
-    networks: [edge, app, data]
+    networks:
+      edge:
+        ipv4_address: 172.30.80.3
+      app: {}
+      data: {}
     depends_on:
       postgres:
         condition: service_healthy
@@ -135,6 +139,7 @@ services:
       POSTGRES_HOST_AUTH_METHOD: scram-sha-256
       POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=peer
       # 02-roles.sh reads each login's name and password from its DSN.
+      MIGRATE_DATABASE_URL: ${MIGRATE_DATABASE_URL:?set MIGRATE_DATABASE_URL (fos_migrator)}
       DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL (bos_app)}
       FOS_DATABASE_URL: ${FOS_DATABASE_URL:?set FOS_DATABASE_URL (fos_app)}
       CINTEL_INTERNAL_DB_URL: ${CINTEL_INTERNAL_DB_URL:-}
